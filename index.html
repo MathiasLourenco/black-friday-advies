@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Black Friday-advies: stofzuiger &amp; koffiemachine</title>
+<style>
+  :root {
+    --bg: #f4f6fb; --card: #fff; --ink: #1c2333; --muted: #5d6679;
+    --brand: #1f4fd8; --good: #12805c; --goodbg: #e6f6ef; --warn: #a15c00; --warnbg: #fff4e0;
+    --bad: #b42318; --badbg: #fdecea; --line: #e3e7ef;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Segoe UI", system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.5; }
+  header { background: linear-gradient(135deg, #10204d, #1f4fd8); color: #fff; padding: 36px 20px 64px; text-align: center; }
+  header h1 { margin: 0 0 6px; font-size: clamp(1.6rem, 4vw, 2.4rem); }
+  header p { margin: 0; opacity: .85; }
+  .countdown { display: inline-flex; gap: 10px; margin-top: 20px; background: rgba(255,255,255,.12); padding: 12px 18px; border-radius: 14px; align-items: center; flex-wrap: wrap; justify-content: center; }
+  .countdown strong { font-size: 1.6rem; font-variant-numeric: tabular-nums; }
+  main { max-width: 980px; margin: -40px auto 40px; padding: 0 16px; display: grid; gap: 20px; }
+  section { background: var(--card); border-radius: 18px; padding: 24px; box-shadow: 0 6px 24px rgba(16,32,77,.08); }
+  h2 { margin: 0 0 14px; font-size: 1.4rem; display: flex; align-items: center; gap: 10px; }
+  h3 { margin: 18px 0 8px; font-size: 1.05rem; }
+  .steps { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+  .steps li { display: flex; gap: 12px; align-items: flex-start; padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; }
+  .steps input { width: 22px; height: 22px; margin-top: 2px; accent-color: var(--good); flex-shrink: 0; cursor: pointer; }
+  .steps li.done { background: var(--goodbg); border-color: #bfe6d4; }
+  .steps li.done .txt { text-decoration: line-through; color: var(--muted); }
+  .grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+  .option { border: 2px solid var(--line); border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 8px; }
+  .option.pick { border-color: var(--brand); }
+  .price { font-size: 2rem; font-weight: 700; }
+  .price small { font-size: .9rem; font-weight: 400; color: var(--muted); }
+  .tag { display: inline-block; align-self: flex-start; font-size: .8rem; font-weight: 600; padding: 3px 10px; border-radius: 999px; }
+  .tag.good { background: var(--goodbg); color: var(--good); }
+  .tag.warn { background: var(--warnbg); color: var(--warn); }
+  .tag.brand { background: #e8eefc; color: var(--brand); }
+  .btn { display: inline-block; text-align: center; background: var(--brand); color: #fff; text-decoration: none; font-weight: 600; padding: 12px 16px; border-radius: 10px; margin-top: auto; }
+  .btn:hover { background: #173db0; }
+  ul.plain { margin: 6px 0; padding-left: 20px; }
+  ul.plain li { margin: 4px 0; }
+  .pros li::marker { content: "✔  "; color: var(--good); }
+  .cons li::marker { content: "✖  "; color: var(--bad); }
+  .quote { border-left: 4px solid var(--brand); background: #f3f6ff; padding: 10px 14px; border-radius: 0 10px 10px 0; font-style: italic; margin: 10px 0 16px; }
+  .dropped { display: grid; gap: 8px; }
+  .dropped div { background: var(--badbg); border-radius: 10px; padding: 10px 14px; }
+  .alert { background: var(--warnbg); border: 1px solid #f3d29b; }
+  .muted { color: var(--muted); font-size: .9rem; }
+  footer { text-align: center; color: var(--muted); font-size: .85rem; padding: 0 16px 40px; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Black Friday-advies</h1>
+  <p>Sledestofzuiger zonder zak voor een huis met katten, plus een koffiemachine voor zwarte koffie die lang meegaat</p>
+  <div class="countdown" id="countdown">
+    <span>Cyber Monday-deals stoppen over</span>
+    <strong id="timer">--:--:--</strong>
+  </div>
+</header>
+
+<main>
+
+  <section>
+    <h2>✅ Wat je nu doet</h2>
+    <ol class="steps" id="steps">
+      <li><input type="checkbox" id="s1"><span class="txt"><b>Kies je stofzuiger.</b> Liggen je katten op de bank, in een mand of op een krabpaal? Neem dan de <b>RO4B50</b> (€129, met mini-turboborstel). Stofzuig je alleen vloeren? Neem dan de <b>RO4B11</b> (€80, laagste prijs ooit).</span></li>
+      <li><input type="checkbox" id="s2"><span class="txt"><b>Bestel de stofzuiger bij Coolblue</b> met de knop hieronder. Beide uitvoeringen zijn op voorraad.</span></li>
+      <li><input type="checkbox" id="s3"><span class="txt"><b>Bestel de Philips 2200 bij bol voor €245</b>, vóór 23:59. Kijk of er <i>"Verkoop door bol"</i> staat en niet een andere verkoper.</span></li>
+      <li><input type="checkbox" id="s4"><span class="txt"><b>Na levering:</b> plaats het AquaClean-waterfilter in de koffiemachine (zit erbij) en registreer de machine binnen 3 maanden op <a href="https://www.philips.nl/myphilips" target="_blank" rel="noopener">MyPhilips</a>.</span></li>
+    </ol>
+    <p class="muted">Je vinkjes worden onthouden op dit apparaat.</p>
+  </section>
+
+  <section>
+    <h2>🧹 Stofzuiger: Rowenta Compact Power XXL</h2>
+    <div class="quote">"Vooral een aanrader voor harde vloeren. Hij zuigt stof en kruimels goed op, komt netjes langs plinten en heeft ook met stof in kieren weinig moeite." (Consumentenbond, Beste Koop uit 75 zakloze stofzuigers)</div>
+
+    <div class="grid2">
+      <div class="option pick">
+        <span class="tag brand">Mijn advies bij katten</span>
+        <h3 style="margin:4px 0 0">RO4B50 "Animal"</h3>
+        <div class="price">€129 <small>bij Coolblue</small></div>
+        <span class="tag warn">Normale prijs, geen korting</span>
+        <ul class="plain">
+          <li>Combimondstuk + parketborstel</li>
+          <li><b>Mini-turboborstel</b>: haalt kattenhaar uit bank en mand</li>
+        </ul>
+        <a class="btn" href="https://www.coolblue.nl/product/955496/rowenta-compact-power-xxl-ro4b50.html" target="_blank" rel="noopener">Bekijk bij Coolblue</a>
+      </div>
+      <div class="option">
+        <span class="tag good">Echte deal: laagste prijs ooit</span>
+        <h3 style="margin:4px 0 0">RO4B11</h3>
+        <div class="price">€80 <small>bij Coolblue</small></div>
+        <span class="tag good">24% goedkoper, stopt vanavond</span>
+        <ul class="plain">
+          <li>Alleen een combimondstuk</li>
+          <li>Prima als je alleen vloeren stofzuigt</li>
+        </ul>
+        <a class="btn" href="https://www.coolblue.nl/product/955497/rowenta-compact-power-xxl-ro4b11.html" target="_blank" rel="noopener">Bekijk bij Coolblue</a>
+      </div>
+    </div>
+
+    <div class="grid2" style="margin-top:6px">
+      <div>
+        <h3>Pluspunten</h3>
+        <ul class="plain pros">
+          <li>Sterk op harde vloer (laminaat, pvc, tegels)</li>
+          <li>Licht: 5,5 kg</li>
+          <li>Grote stofbak van 2,5 liter</li>
+          <li>Klanten bij Coolblue: 8,4/10</li>
+          <li>Rowenta levert 15 jaar onderdelen</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Minpunten</h3>
+        <ul class="plain cons">
+          <li>Vrij luid (75 dB)</li>
+          <li>Zuigt minder als de bak halfvol is: leeg hem vaak</li>
+          <li>Legen is stoffig: doe het buiten of boven een vuilniszak</li>
+          <li>Korte buis (82 cm), lastig als je lang bent</li>
+          <li>Minder sterk op tapijt (bij jou geen probleem)</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3>Afgevallen</h3>
+    <div class="dropped">
+      <div><b>Rowenta RO7C36</b> (Consumentenbond "Beste uit de Test"): liet in de huisdierhaartest "vrijwel alles liggen". Niet geschikt met katten.</div>
+      <div><b>Bosch Serie 6 ProAnimal</b> (€185–210): goed voor dierenhaar, maar zwaar (8,7 kg volgens Coolblue) en niet afgeprijsd.</div>
+      <div><b>Miele Boost CX1 Cat &amp; Dog</b>: zwaarder dan 7,5 kg en luid.</div>
+    </div>
+  </section>
+
+  <section>
+    <h2>☕ Koffiemachine: Philips 2200 (EP2224/10)</h2>
+    <div class="grid2">
+      <div class="option pick">
+        <span class="tag good">Echte deal: ongeveer €40 goedkoper</span>
+        <div class="price">€245 <small>bij bol</small></div>
+        <span class="muted">Coolblue vandaag: €287 · laagste prijs in 3 maanden: €239.<br>De "adviesprijs" van €399,99 op bol is veel te hoog, negeer die.</span>
+        <a class="btn" href="https://www.bol.com/nl/nl/p/philips-series-2200-volautomatische-espressomachine/9200000124637789/" target="_blank" rel="noopener">Bekijk bij bol</a>
+      </div>
+      <div>
+        <h3 style="margin-top:0">Waarom deze lang meegaat</h3>
+        <ul class="plain pros">
+          <li><b>Betrouwbaar merk:</b> volgens een onderzoek onder 29.200 gebruikers (Test-Aankoop, okt. 2026) gaan Philips-machines langer mee. De'Longhi scoort onder het gemiddelde.</li>
+          <li><b>Simpel:</b> espresso, koffie en heet water, zonder melksysteem dat stuk kan gaan</li>
+          <li>Keramische molen; het binnenwerk haal je eruit om af te spoelen</li>
+          <li>Waterfilter zit erbij: minder kalk, de lastigste schade om te repareren</li>
+          <li>8,2/10 uit 517 reviews bij Coolblue (smaak: 8,7)</li>
+        </ul>
+        <ul class="plain cons"><li>Wat luid</li></ul>
+      </div>
+    </div>
+
+    <h3>Zo gaat hij nog langer mee</h3>
+    <ul class="plain">
+      <li>Vervang het waterfilter als de machine erom vraagt, en ontkalk als hij dat aangeeft.</li>
+      <li>Spoel het uitneembare binnenwerk 1× per week af onder lauw water, zonder zeep.</li>
+      <li>Gebruik geen glimmende, olieachtige bonen: die verstoppen de molen.</li>
+      <li>Grote zwarte koffie? Zet een espresso en vul aan met heet water. Dat smaakt voller dan een lange "koffie".</li>
+    </ul>
+
+    <h3>Bewust niet gekozen</h3>
+    <div class="dropped">
+      <div><b>Melitta Purista</b>: volgens de Consumentenbond de beste koop voor zwarte koffie, maar nu €419–429 (eerder €342–366). Koop hem pas als hij onder ongeveer €370 zakt.</div>
+      <div><b>De'Longhi Magnifica S</b> (€259–315): populair en simpel, maar het merk scoort onder het gemiddelde op betrouwbaarheid.</div>
+    </div>
+  </section>
+
+  <section class="alert">
+    <b>⚠️ Let op:</b> koop bij bol of Coolblue zelf, niet via andere verkopers op die sites en niet via Amazon. De Consumentenbond vond dit jaar honderden nepkortingen op Amazon.
+  </section>
+
+</main>
+
+<footer>
+  Prijzen gecontroleerd op maandag 30 november 2026 rond 13:00. Prijzen kunnen daarna veranderen.<br>
+  Bronnen: Consumentenbond (via AD), Test-Aankoop, Coolblue, bol, Tweakers Pricewatch, PriceSpy.
+</footer>
+
+<script>
+  // Countdown to the end of the Cyber Monday deals (tonight 23:59:59)
+  const end = new Date(2026, 10, 30, 23, 59, 59);
+  const timer = document.getElementById('timer');
+  function tick() {
+    const ms = end - new Date();
+    if (ms <= 0) {
+      document.getElementById('countdown').innerHTML = '<span>De Cyber Monday-deals zijn voorbij. Controleer de prijzen opnieuw.</span>';
+      return;
+    }
+    const s = Math.floor(ms / 1000);
+    const pad = (n) => String(n).padStart(2, '0');
+    timer.textContent = `${pad(Math.floor(s / 3600))}:${pad(Math.floor(s / 60) % 60)}:${pad(s % 60)}`;
+    setTimeout(tick, 1000);
+  }
+  tick();
+
+  document.querySelectorAll('#steps input').forEach((box) => {
+    const li = box.closest('li');
+    box.checked = localStorage.getItem('bf-' + box.id) === '1';
+    li.classList.toggle('done', box.checked);
+    box.addEventListener('change', () => {
+      localStorage.setItem('bf-' + box.id, box.checked ? '1' : '0');
+      li.classList.toggle('done', box.checked);
+    });
+  });
+</script>
+</body>
+</html>
